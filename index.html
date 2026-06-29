@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Digital - News, Radio, TV, Podcasts, Live & Lifestyle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --citizen-orange: #E86C1F;
+            --citizen-orange-hover: #D55B0F;
+            --citizen-blue: #0F2A4A;
+            --text-dark: #111827;
+            --text-muted: #4B5563;
+            --text-light: #6B7280;
+            --border-color: #E5E7EB;
+            --live-red: #DC2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Header Navigation --- */
+        .header-nav {
+            background: linear-gradient(90deg, #375685 0%, #3C5A8B 22%, #635A6B 48%, #936345 72%, #C87029 90%, #D87524 100%);
+            color: #FFFFFF;
+            padding: 8px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            background: #E0E3E7;
+            border-radius: 8px;
+            padding: 3px 10px;
+            height: 38px;
+        }
+
+        .brand-logo img {
+            height: 30px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.85;
+        }
+
+        .nav-links a.active {
+            font-weight: 700;
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #FFFFFF;
+            border-radius: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            background: #DCE0E5;
+            border-radius: 20px;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            width: 250px;
+            height: 38px;
+        }
+
+        .search-sparkle-icon {
+            color: #1D4ED8;
+            font-size: 16px;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #111827;
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: #1F2937;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* --- Main Layout Container --- */
+        .main-wrapper {
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* --- Section 1: Main Top News Grid (3 Columns) --- */
+        .top-news-grid {
+            display: grid;
+            grid-template-columns: 2.3fr 5.4fr 2.3fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* Left Column */
+        .col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .news-card-sm {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-card-sm:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .news-card-sm img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .news-card-sm h3 {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-dark);
+        }
+
+        .news-card-sm h3:hover {
+            color: var(--citizen-orange);
+            cursor: pointer;
+        }
+
+        .news-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .video-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-left: 4px;
+        }
+
+        .video-tag i {
+            font-size: 12px;
+        }
+
+        /* Center Column */
+        .col-center {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-headline-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+        }
+
+        .hero-video-container {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            cursor: pointer;
+        }
+
+        .hero-video-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--live-red);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .hero-video-container:hover .play-overlay {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #FFFFFF;
+        }
+
+        .play-overlay i {
+            font-size: 28px;
+            color: #111827;
+            margin-left: 3px;
+        }
+
+        .main-sub-article {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .main-sub-article h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .main-sub-article p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .opinion-tag {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .center-sub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .center-sub-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .center-sub-card h5 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-dark);
+        }
+
+        /* Right Column - Trending & Ads */
+        .col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ad-box-whatsapp {
+            background: linear-gradient(135deg, #075E54, #128C7E);
+            color: white;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(18, 140, 126, 0.15);
+        }
+
+        .ad-label {
+            font-size: 10px;
+            color: #9CA3AF;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .ad-box-whatsapp .wa-logo {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .ad-box-whatsapp h4 {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .ad-box-whatsapp .btn-click {
+            background-color: #E53E3E;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .trending-section {
+            background: #FFFFFF;
+        }
+
+        .section-header-title {
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .trending-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trending-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 12px;
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.35;
+            flex-grow: 1;
+        }
+
+        .trending-item:hover .trending-text {
+            color: var(--citizen-orange);
+            cursor: pointer;
+        }
+
+        .trending-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1D4ED8;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        /* --- Full Width Banners --- */
+        .full-banner {
+            width: 100%;
+            margin: 24px 0;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .afrexim-banner {
+            background: linear-gradient(90deg, #FACC15 0%, #EAB308 35%, #0F172A 35%, #1E293B 100%);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80px;
+        }
+
+        .afrexim-left {
+            color: #0F172A;
+            font-weight: 900;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .afrexim-center {
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .afrexim-right {
+            text-align: right;
+        }
+
+        .afrexim-date {
+            color: #FACC15;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .afrexim-link {
+            font-size: 13px;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* --- Section 2: News Feed + Skyscraper Ad (2 Columns) --- */
+        .feed-ad-grid {
+            display: grid;
+            grid-template-columns: 3.2fr 1.1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 18px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feed-item img {
+            width: 190px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .feed-content h3 {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .feed-content h3:hover {
+            color: var(--citizen-orange);
+            cursor: pointer;
+        }
+
+        .feed-content p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .btn-more-news {
+            align-self: center;
+            background-color: #000000;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 28px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-more-news:hover {
+            background-color: #333333;
+        }
+
+        /* Skyscraper Ad */
+        .skyscraper-ad {
+            background: linear-gradient(180deg, #F97316 0%, #EF4444 60%, #D97706 100%);
+            border-radius: 8px;
+            padding: 24px 16px;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 480px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .skyscraper-ad h3 {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .skyscraper-ad p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .skyscraper-ad img {
+            width: 140px;
+            height: auto;
+            margin: 15px 0;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.25));
+        }
+
+        .btn-buy-case {
+            background-color: #FFFFFF;
+            color: #EF4444;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 24px;
+            border-radius: 20px;
+            display: inline-block;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* USIU Banner */
+        .usiu-banner {
+            background: linear-gradient(90deg, #0284C7 0%, #1D4ED8 60%, #0F172A 100%);
+            color: white;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 6px;
+        }
+
+        .usiu-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .usiu-badge {
+            background: #FFFFFF;
+            color: #1D4ED8;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .usiu-hashtag {
+            font-size: 20px;
+            font-weight: 900;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+        }
+
+        .usiu-apply-btn {
+            background: #E53E3E;
+            color: white;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* --- Section Titles with Arrow --- */
+        .section-heading {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-heading i {
+            font-size: 18px;
+        }
+
+        /* --- Section 3: Watch Now Showcase --- */
+        .watch-now-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .featured-show-card {
+            display: flex;
+            background: #FFFFFF;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .show-poster {
+            position: relative;
+            width: 55%;
+            flex-shrink: 0;
+        }
+
+        .show-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .poster-play-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: var(--citizen-orange);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .show-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .show-info h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .show-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        .show-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tag-pill {
+            border: 1px solid #CBD5E1;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+
+        .btn-watch-orange {
+            background-color: var(--citizen-orange);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+            transition: background 0.2s;
+        }
+
+        .btn-watch-orange:hover {
+            background-color: var(--citizen-orange-hover);
+        }
+
+        .side-shows-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .show-card-sm img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .show-card-sm h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .show-card-sm p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        /* --- Section 4: Lifestyle Grid (4 Columns) --- */
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .lifestyle-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .lifestyle-card h4 {
+            font-size: 14.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-dark);
+        }
+
+        .lifestyle-card h4:hover {
+            color: var(--citizen-orange);
+            cursor: pointer;
+        }
+
+        /* --- Section 5: Shorts Grid (5 Columns) --- */
+        .shorts-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .short-card {
+            position: relative;
+            height: 310px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .short-card img.bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: transform 0.3s;
+        }
+
+        .short-card:hover img.bg-img {
+            transform: scale(1.05);
+        }
+
+        .short-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%);
+            z-index: 2;
+        }
+
+        .short-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+        }
+
+        .like-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .short-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #FFFFFF;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #1E293B;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .top-news-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .col-right {
+                grid-column: span 2;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .feed-ad-grid {
+                grid-template-columns: 1fr;
+            }
+            .skyscraper-ad {
+                min-height: 250px;
+            }
+            .lifestyle-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .shorts-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .top-news-grid {
+                grid-template-columns: 1fr;
+            }
+            .col-right {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+            .watch-now-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-show-card {
+                flex-direction: column;
+            }
+            .show-poster {
+                width: 100%;
+                height: 200px;
+            }
+            .shorts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="brand-logo">
+                    <img src="logo.png" alt="Citizen Digital Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">For you</a></li>
+                    <li><a href="#">News <i class="bi bi-chevron-down" style="font-size: 11px;"></i></a></li>
+                    <li><a href="#">Radio</a></li>
+                    <li><a href="#">TV</a></li>
+                    <li><a href="#">Podcasts</a></li>
+                    <li><a href="#">Live</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Restaurants</a></li>
+                    <li><a href="#">Movies</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-box">
+                    <span class="search-sparkle-icon"><i class="bi bi-sparkles"></i></span>
+                    <input type="text" placeholder="Ask me anything...?">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper">
+
+        <!-- Section 1: Top News Hub (3 Columns) -->
+        <section class="top-news-grid">
+            
+            <!-- Column 1: Left News Column -->
+            <div class="col-left">
+                <article class="news-card-sm">
+                    <img src="gachagua.png" alt="Gachagua traveling">
+                    <h3>Gachagua set to travel to the UK to mobilise election funds</h3>
+                    <p class="news-subtext">Senate defends Gachagua impeachment process as <span class="video-tag"><i class="bi bi-play-circle-fill"></i> VIDEO</span></p>
+                </article>
+
+                <article class="news-card-sm">
+                    <img src="ofweneke.webp" alt="Dr Ofweneke wedding">
+                    <h3>Dr Ofweneke's wedding in photos</h3>
+                    <p class="news-subtext">Ofweneke Calls Out Men Buying Women Alcohol While Wearing...</p>
+                </article>
+
+                <article class="news-card-sm">
+                    <img src="trevor.png" alt="Trevor Were cooking video">
+                    <h3>Video: I resigned from my job to cook online &mdash; Trevor Were</h3>
+                </article>
+            </div>
+
+            <!-- Column 2: Center Main News Column -->
+            <div class="col-center">
+                <h1 class="main-headline-title">WATCH LIVE: ODM Party leaders hold a presser</h1>
+                
+                <div class="hero-video-container">
+                    <img src="live.png" alt="ODM Party leaders presser">
+                    <span class="live-badge">LIVE</span>
+                    <div class="play-overlay">
+                        <i class="bi bi-play-fill"></i>
+                    </div>
+                </div>
+
+                <div class="main-sub-article">
+                    <h4>Oburu trains eyes on presidency, but says will defend Siaya Senate seat as backup plan</h4>
+                    <p>ODM Linda Ground dismisses Linda Mwananchi's parallel NDC as rift widens</p>
+                    <p><span class="opinion-tag">OPINION:</span> After Kirembe, ODM faces its moment of truth</p>
+                    <p>Linda Mwananchi faction admits that removing President Ruto from power requires opposition unit <span class="video-tag"><i class="bi bi-play-circle-fill"></i> VIDEO</span></p>
+                </div>
+
+                <div class="center-sub-grid">
+                    <article class="center-sub-card">
+                        <img src="case.png" alt="Athletics Championships">
+                        <h5>Kenya mulls bid to host 2032 World Masters Athletics Championships</h5>
+                    </article>
+                    <article class="center-sub-card">
+                        <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=600&q=80" alt="Ebola Virus Risk">
+                        <h5>Ebola Virus: Nairobi among 25 counties marked as high risk</h5>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Column 3: Right Sidebar (Ads & Trending) -->
+            <div class="col-right">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-box-whatsapp">
+                    <div class="wa-logo"><i class="bi bi-whatsapp"></i></div>
+                    <h4>Follow <strong>Citizen Digital</strong> on our WhatsApp Channel for all the latest breaking news, features, original videos and much more<br><br><strong>Now that's W'sup!!!</strong></h4>
+                    <div class="btn-click">CLICK HERE <i class="bi bi-cursor-fill"></i></div>
+                </div>
+
+                <div class="trending-section">
+                    <h2 class="section-header-title">TRENDING</h2>
+                    <div class="trending-list">
+                        <div class="trending-item">
+                            <div class="trending-text">Motion filed to remove Kindiki, Murkomen from Roll of Advocates</div>
+                            <div class="trending-number">1</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-text">Court stops implementation of KRA's new tax on motor vehicles</div>
+                            <div class="trending-number">2</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-text">Gov't waives hospital bills for Boniface Kariuki, protest victims</div>
+                            <div class="trending-number">3</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-text">Mask vendor shot during anti-police brutality protests dies at KNH...</div>
+                            <div class="trending-number">4</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-text">Nairobi court acquits former OCS accused of aiding suspect to...</div>
+                            <div class="trending-number">5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Full Width Banner Ad 1 -->
+        <div class="full-banner">
+            <div class="afrexim-banner">
+                <div class="afrexim-left">
+                    <span>AAM 2026</span>
+                </div>
+                <div class="afrexim-center">
+                    Afreximbank Annual Meetings 2026<br>
+                    <small>Join the leaders, investors, industrialists and partners shaping Africa's trade and industrial future.</small>
+                </div>
+                <div class="afrexim-right">
+                    <div class="afrexim-date">21-24 June 2026</div>
+                    <div class="afrexim-link">Register Now: AAM2026.com</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: News Feed & Skyscraper Ad (2 Columns) -->
+        <section class="feed-ad-grid">
+            <div class="feed-list">
+                <article class="feed-item">
+                    <img src="guardiola.png" alt="Guardiola Man City">
+                    <div class="feed-content">
+                        <h3>Guardiola quit '100 times' before leaving, says Man City chairman</h3>
+                        <p>Manchester City chairman Khaldoon Al Mubarak has revealed Pep Guardiola was on the verge of quitting "100 times" before finally leaving at the end of this season.</p>
+                    </div>
+                </article>
+
+                <article class="feed-item">
+                    <img src="oil.png" alt="Fuel saga probe">
+                    <div class="feed-content">
+                        <h3>Fuel saga probe: KRA defends Ksh.5B tax refund to oil marketers as Senators demand answers</h3>
+                        <p>Manchester City chairman Khaldoon Al Mubarak has revealed Pep Guardiola was on the verge of quitting "100 times" before finally leaving at the end of this season.</p>
+                    </div>
+                </article>
+
+                <article class="feed-item">
+                    <img src="ai.png" alt="Google Gemini AI">
+                    <div class="feed-content">
+                        <h3>Google unveils 'agentic era' of AI with Gemini 3.5 launch</h3>
+                        <p>Google has unveiled what it describes as a major leap into the 'agentic era' of artificial intelligence, introducing a sweeping range of new AI-powered tools...</p>
+                    </div>
+                </article>
+
+                <button class="btn-more-news">More News</button>
+            </div>
+
+            <div class="col-skyscraper">
+                <div class="ad-label">Advertisement</div>
+                <div class="skyscraper-ad">
+                    <div>
+                        <h3>New concept direction for case</h3>
+                        <p>Inspired by apples ipod, introduces a new concept of apple watch case.</p>
+                    </div>
+                    <img src="apple.png" alt="Apple Watch concept case">
+                    <div>
+                        <div class="btn-buy-case">Buy case</div>
+                        <p style="margin-top: 15px; font-weight: 700; font-size: 11px; opacity: 0.8;">Apple inc</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Width Banner Ad 2 -->
+        <div class="full-banner">
+            <div class="usiu-banner">
+                <div class="usiu-left">
+                    <span class="usiu-badge">USIU Africa</span>
+                    <span class="usiu-hashtag">#JourneyOfDiscovery</span>
+                </div>
+                <div>
+                    <span class="usiu-apply-btn">APPLY NOW www.usiu.ac.ke/intake</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Watch Now Showcase -->
+        <section>
+            <h2 class="section-heading">Watch Now <i class="bi bi-chevron-right"></i></h2>
+            <div class="watch-now-grid">
+                <div class="featured-show-card">
+                    <div class="show-poster">
+                        <img src="got.png" alt="Murder at Got Alila">
+                        <div class="poster-play-btn"><i class="bi bi-play-fill"></i> Watch now</div>
+                    </div>
+                    <div class="show-info"
+                        <h3>Murder at Got Alila</h3>
+                        <h4>Episode 2: Who Killed Dr. Robert Ouko?...And Why?</h4>
+                        <div class="show-tags">
+                            <span class="tag-pill">Documentary</span>
+                            <span class="tag-pill">Drama</span>
+                        </div>
+                        <a href="#" class="btn-watch-orange"><i class="bi bi-play-fill"></i> Watch now</a>
+                    </div>
+                </div>
+
+                <div class="side-shows-grid">
+                    <article class="show-card-sm">
+                        <img src="neema.jpg" alt="Neema Show">
+                        <h4>Neema <i class="bi bi-play-circle"></i></h4>
+                        <p>Sn 22 Ep 1. Can Jessica's presence inspire Jayden...</p>
+                    </article>
+                    <article class="show-card-sm">
+                        <img src="kanya.jpg" alt="Kanya Gatune Show">
+                        <h4>Kanya Gatune <i class="bi bi-play-circle"></i></h4>
+                        <p>Sn 4 Ep 1</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Width Banner Ad 3 -->
+        <div class="full-banner">
+            <div class="usiu-banner">
+                <div class="usiu-center">
+                    <span class="usiu-badge">USIU Africa</span>
+                    <span class="usiu-hashtag">#JourneyOfDiscovery</span>
+                </div>
+                <div>
+                    <span class="usiu-apply-btn">APPLY NOW www.usiu.ac.ke/intake</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Lifestyle Grid -->
+        <section>
+            <h2 class="section-heading">Lifestyle <i class="bi bi-chevron-right"></i></h2>
+            <div class="lifestyle-grid">
+                <article class="lifestyle-card">
+                    <img src="food.jpg" alt="Lunch spots Nairobi">
+                    <h4>Nine affordable lunch spots in Nairobi</h4>
+                </article>
+                <article class="lifestyle-card">
+                    <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" alt="Movie Review Sheep Detectives">
+                    <h4>Movie Review: The Sheep Detectives</h4>
+                </article>
+                <article class="lifestyle-card">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Royal 58 culinary">
+                    <h4>Indulge in exquisite culinary experiences at the Royal 58...</h4>
+                </article>
+                <article class="lifestyle-card">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Cold weather fashion">
+                    <h4>Cold Weather Fashion Hacks to Keep You Chic This Winter</h4>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 5: Citizen Digital Shorts -->
+        <section>
+            <h2 class="section-heading">Citizen Digital Shorts <i class="bi bi-chevron-right"></i></h2>
+            <div class="shorts-grid">
+                
+                <div class="short-card">
+                    <img src="jeff.png" alt="Short 1" class="bg-img">
+                    <div class="short-gradient"></div>
+                    <div class="short-content">
+                        <div class="like-badge"><i class="bi bi-heart-fill" style="color: #EF4444;"></i> 430.4K</div>
+                        <div class="short-title">Hii sasa ndio revenge ya @Jeff Koinange...</div>
+                    </div>
+                </div>
+
+                <div class="short-card">
+                    <img src="roga.png" alt="Short 2" class="bg-img">
+                    <div class="short-gradient"></div>
+                    <div class="short-content">
+                        <div class="like-badge"><i class="bi bi-heart-fill" style="color: #EF4444;"></i> 7340</div>
+                        <div class="short-title">Good vibes on Roga Roga #fredmachoka</div>
+                    </div>
+                </div>
+
+                <div class="short-card">
+                    <img src="belo.png" alt="Short 3" class="bg-img">
+                    <div class="short-gradient"></div>
+                    <div class="short-content">
+                        <div class="short-title">#Belo: Side chik onge chike</div>
+                    </div>
+                </div>
+
+                <div class="short-card">
+                    <img src="parl.png" alt="Short 4" class="bg-img">
+                    <div class="short-gradient"></div>
+                    <div class="short-content">
+                        <div class="short-title">Walinajisi mpaka bunge lao alafu mtu anakuambia...</div>
+                    </div>
+                </div>
+                 <div class="short-card">
+                    <img src="martha.png" alt="Short 4" class="bg-img">
+                    <div class="short-gradient"></div>
+                    <div class="short-content">
+                        <div class="short-title">Thirikari nĩyo ĩratũmĩte andũ
+gũthũkia mũrũrũngano.</div>
+                    </div>
+
+                
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+   
+
+</body>
+</html>
